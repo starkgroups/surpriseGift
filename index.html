@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #ffeef8, #ffd4e8);
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(255, 20, 147, 0.25);
+    }
+
+    .emoji {
+      font-size: 80px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff1493;
+      margin: 20px 0;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 70px;
+    }
+
+    button {
+      padding: 14px 35px;
+      font-size: 1.1em;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+    }
+
+    .no {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #eee;
+    }
+
+    .final {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <div class="emoji">💝</div>
+    <h1>Hey Gowch!</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yes()">Yes 💕</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="card final" id="final">
+    <div class="emoji">🎉</div>
+    <h1>Yaaaay!</h1>
+    <p>
+      I knew you'd say yes ❤️<br/>
+      You make my world brighter every single day.
+    </p>
+  </div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 80 - 40;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  function yes() {
+    document.getElementById("card").style.display = "none";
+    document.getElementById("final").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
